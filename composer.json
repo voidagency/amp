@@ -20,5 +20,8 @@
   "require-dev": {
     "drupal/adsense": "^1.0",
     "voidagency/amptheme": "^3.0"
+  },
+  "replace": {
+    "drupal/amp": "self.version"
   }
 }
