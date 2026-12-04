@@ -1,0 +1,24 @@
+{
+  "name": "voidagency/amp",
+  "type": "drupal-module",
+  "description": "Google AMP integration",
+  "keywords": [
+    "Drupal"
+  ],
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://www.drupal.org/project/amp",
+  "support": {
+    "issues": "http://drupal.org/project/issues/amp",
+    "source": "https://github.com/voidagency/amp"
+  },
+  "require": {
+    "drupal/core": "^8.7.7 || ^9 || ^10",
+    "lullabot/amp": "^1.1 || ^2.0.4",
+    "drupal/schema_metatag": "^1.0 || ^2.0 || ^3.0",
+    "drupal/token": "^1.0"
+  },
+  "require-dev": {
+    "drupal/adsense": "^1.0",
+    "voidagency/amptheme": "^3.0"
+  }
+}
