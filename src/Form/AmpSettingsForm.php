@@ -5,6 +5,7 @@ namespace Drupal\amp\Form;
 use Drupal\amp\EntityTypeInfo;
 use Drupal\Core\Cache\CacheTagsInvalidatorInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Config\TypedConfigManagerInterface;
 use Drupal\Core\Extension\ModuleExtensionList;
 use Drupal\Core\Extension\ThemeHandlerInterface;
 use Drupal\Core\Form\ConfigFormBase;
@@ -94,9 +95,11 @@ class AmpSettingsForm extends ConfigFormBase {
    *   The cache tags invalidator.
    * @param \Drupal\amp\EntityTypeInfo $entity_type_info
    *   Information about AMP-enabled content types.
+   * @param \Drupal\Core\Config\TypedConfigManagerInterface $typed_config_manager
+   *   The typed config manager (required by the parent since Drupal 11).
    */
-  public function __construct(ConfigFactoryInterface $config_factory, ThemeHandlerInterface $theme_handler, CacheTagsInvalidatorInterface $tag_invalidate, EntityTypeInfo $entity_type_info) {
-    parent::__construct($config_factory);
+  public function __construct(ConfigFactoryInterface $config_factory, ThemeHandlerInterface $theme_handler, CacheTagsInvalidatorInterface $tag_invalidate, EntityTypeInfo $entity_type_info, TypedConfigManagerInterface $typed_config_manager) {
+    parent::__construct($config_factory, $typed_config_manager);
 
     $this->themeHandler = $theme_handler;
     $this->themeOptions = $this->getThemeOptions();
@@ -112,7 +115,8 @@ class AmpSettingsForm extends ConfigFormBase {
       $container->get('config.factory'),
       $container->get('theme_handler'),
       $container->get('cache_tags.invalidator'),
-      $container->get('amp.entity_type')
+      $container->get('amp.entity_type'),
+      $container->get('config.typed')
     );
   }
 

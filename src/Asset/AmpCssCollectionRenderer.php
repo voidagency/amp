@@ -3,11 +3,11 @@
 namespace Drupal\amp\Asset;
 
 use Drupal\amp\Service\AMPService;
+use Drupal\Core\Asset\AssetQueryStringInterface;
 use Drupal\Core\Asset\CssCollectionRenderer;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\Core\Render\RendererInterface;
-use Drupal\Core\State\StateInterface;
 
 /**
  * Renders CSS assets.
@@ -48,13 +48,6 @@ class AmpCssCollectionRenderer extends CssCollectionRenderer {
   protected $cssCollectionRenderer;
 
   /**
-   * The state service.
-   *
-   * @var \Drupal\Core\State\StateInterface
-   */
-  protected $state;
-
-  /**
    * AMP Service.
    *
    * @var \Drupal\amp\Service\AMPService
@@ -82,8 +75,8 @@ class AmpCssCollectionRenderer extends CssCollectionRenderer {
    *   The decorated CssCollectionRenderer.
    * @param \Drupal\Core\File\FileUrlGeneratorInterface $file_url_generator
    *   The file URL generator.
-   * @param \Drupal\Core\State\StateInterface $state
-   *   The state key/value store.
+   * @param \Drupal\Core\Asset\AssetQueryStringInterface $asset_query_string
+   *   The asset query string (Drupal 10.2 and later).
    * @param \Drupal\amp\Service\AMPService $ampService
    *   The AMP service.
    * @param \Drupal\Core\Render\RendererInterface $renderer
@@ -94,17 +87,16 @@ class AmpCssCollectionRenderer extends CssCollectionRenderer {
   public function __construct(
   CssCollectionRenderer $cssCollectionRenderer,
   FileUrlGeneratorInterface $file_url_generator,
-  StateInterface $state,
+  AssetQueryStringInterface $asset_query_string,
   AMPService $ampService,
   RendererInterface $renderer,
   ConfigFactoryInterface $configFactory) {
     $this->cssCollectionRenderer = $cssCollectionRenderer;
-    $this->state = $state;
     $this->ampService = $ampService;
     $this->renderer = $renderer;
     $this->configFactory = $configFactory;
 
-    parent::__construct($state, $file_url_generator);
+    parent::__construct($asset_query_string, $file_url_generator);
   }
 
   /**
